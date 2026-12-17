@@ -439,5 +439,43 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      // 规则来源: 整合订阅 dlzbm/gkd-merged-subscription (聚合 AIsouler 等)
+      // 包含[子薇剧场]等短剧/推广视频, 读到推广视频时自动上滑跳过
+      key: 30,
+      name: '功能类-刷到推广视频时[上滑]',
+      desc: '广告/应用/购物/咨询/服务/预约/子薇剧场 等推广视频(含短剧)',
+      rules: [
+        {
+          fastQuery: true,
+          actionCd: 300,
+          actionDelay: 200,
+          swipeArg: {
+            start: { x: 'screenWidth/2', y: 'screenHeight * 0.6' },
+            end: { x: 'screenWidth/2', y: 'screenHeight * 0.3' },
+            duration: 200,
+          },
+          activityIds: '.main.MainActivity',
+          matches:
+            '([visibleToUser=true] > [text$="广告" || text$="（推广）"][vid="desc" || desc="广告"]) || ([text="应用" || text="购物" || text="咨询" || text="服务" || text="预约" || text="子薇剧场"][text.length<6][index=1][visibleToUser=true]) || (ViewGroup[childCount=5] > ImageView +3 [text^="已售" || text^=" 已售"] - TextView - [text="讲解中 丨 "][index=1][visibleToUser=true])',
+          snapshotUrls: [
+            'https://i.gkd.li/i/21142063',
+            'https://i.gkd.li/i/29403811',
+            'https://i.gkd.li/i/29403704',
+            'https://i.gkd.li/i/29403301',
+            'https://i.gkd.li/i/21142589',
+            'https://i.gkd.li/i/21142249',
+            'https://i.gkd.li/i/25355868',
+            'https://i.gkd.li/i/29403479',
+            'https://i.gkd.li/i/21765934',
+            'https://i.gkd.li/i/21523849',
+            'https://i.gkd.li/i/29605884',
+            'https://i.gkd.li/i/29605791',
+            'https://i.gkd.li/i/29605901',
+            'https://i.gkd.li/i/29707532',
+          ],
+        },
+      ],
+    },
   ],
 });
