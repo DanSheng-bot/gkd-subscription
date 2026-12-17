@@ -9,8 +9,10 @@ export default defineGkdApp({
   groups: [
     {
       key: 0,
-      name: '功能类-自动[上滑]继续看短剧',
-      desc: '①读秒结束后[上滑] ②未显示[选集]时,每5秒[上滑]1次',
+      name: '功能类-读秒结束后[上滑]跳过短剧广告',
+      // 原整合订阅还有一条「[text="选集"][visibleToUser=false] => 每5秒上滑」的启发式规则,
+      // 正常短剧播放时选集节点也可能不可见, 会误伤正常剧集, 故移除, 只保留下方精准规则。
+      desc: '仅当出现[上滑继续观看短剧]广告提示时上滑',
       fastQuery: true,
       activityIds: [
         'com.dragon.read.component.shortvideo.impl.ShortSeriesActivity',
@@ -20,7 +22,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 1,
-          name: '①读秒结束后[上滑]',
+          name: '读秒结束后[上滑]',
           swipeArg: {
             start: { x: 'screenWidth/2', y: 'screenHeight * 0.7' },
             end: { x: 'screenWidth/2', y: 'screenHeight * 0.3' },
@@ -30,58 +32,6 @@ export default defineGkdApp({
           snapshotUrls: 'https://i.gkd.li/i/32430183',
           excludeSnapshotUrls: 'https://i.gkd.li/i/32430193',
           exampleUrls: 'https://e.gkd.li/248c4c7b-469c-459b-a489-23c123f35766',
-        },
-        {
-          key: 2,
-          name: '②5秒[上滑]1次(版本<=72932)',
-          actionCd: 4000,
-          actionDelay: 1000,
-          versionCode: { maximum: 72932 },
-          swipeArg: {
-            start: { x: 'screenWidth/2', y: 'screenHeight * 0.7' },
-            end: { x: 'screenWidth/2', y: 'screenHeight * 0.3' },
-            duration: 200,
-          },
-          excludeMatches:
-            '([text="选集"][visibleToUser=true]) || ([text*="剧备字"][height>0])',
-          matches: '[text="选集"][visibleToUser=false]',
-          snapshotUrls: [
-            'https://i.gkd.li/i/32429827',
-            'https://i.gkd.li/i/32429877',
-            'https://i.gkd.li/i/32429830',
-          ],
-          excludeSnapshotUrls: [
-            'https://i.gkd.li/i/32430107',
-            'https://i.gkd.li/i/32434872',
-            'https://i.gkd.li/i/32683026',
-            'https://i.gkd.li/i/33193929',
-          ],
-          exampleUrls: [
-            'https://e.gkd.li/0128820c-4e8d-44ed-9ebc-ef2d5a062e26',
-            'https://e.gkd.li/b70813b8-1377-4210-be6c-fe04f3c9c701',
-            'https://e.gkd.li/38c5c9d1-9962-4e07-a7de-49999d3ddf2b',
-          ],
-        },
-        {
-          key: 3,
-          name: '③5秒[上滑]1次(版本>=72933)',
-          actionCd: 4000,
-          actionDelay: 1000,
-          versionCode: { minimum: 72933 },
-          swipeArg: {
-            start: { x: 'screenWidth/2', y: 'screenHeight * 0.7' },
-            end: { x: 'screenWidth/2', y: 'screenHeight * 0.3' },
-            duration: 200,
-          },
-          excludeMatches: [
-            '([text="选集"][visibleToUser=true]) || ([text*="剧备字"][height>0])',
-            '@TextView[visibleToUser=false][width>2000][height>40] <8 [childCount=8] <<n [vid="fragment_container"]',
-          ],
-          matches: '[text="选集"][visibleToUser=false]',
-          excludeSnapshotUrls: [
-            'https://i.gkd.li/i/32683026',
-            'https://i.gkd.li/i/33289353',
-          ],
         },
       ],
     },
