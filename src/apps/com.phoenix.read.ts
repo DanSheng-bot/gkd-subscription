@@ -28,7 +28,9 @@ export default defineGkdApp({
             end: { x: 'screenWidth/2', y: 'screenHeight * 0.3' },
             duration: 200,
           },
-          matches: '[text="上滑继续观看短剧"][visibleToUser=true]',
+          // 同一读秒广告存在两种文案: 「上滑继续观看短剧」和「上滑继续看短剧」
+          matches:
+            '([text="上滑继续观看短剧"][visibleToUser=true]) || ([text="上滑继续看短剧"][visibleToUser=true])',
           snapshotUrls: 'https://i.gkd.li/i/32430183',
           excludeSnapshotUrls: 'https://i.gkd.li/i/32430193',
           exampleUrls: 'https://e.gkd.li/248c4c7b-469c-459b-a489-23c123f35766',
