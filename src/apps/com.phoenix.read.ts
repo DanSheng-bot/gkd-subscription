@@ -10,15 +10,19 @@ export default defineGkdApp({
     {
       key: 0,
       name: '功能类-读秒结束后[上滑]跳过短剧广告',
-      // 原整合订阅还有一条「[text="选集"][visibleToUser=false] => 每5秒上滑」的启发式规则,
-      // 正常短剧播放时选集节点也可能不可见, 会误伤正常剧集, 故移除, 只保留下方精准规则。
-      desc: '仅当出现[上滑继续观看短剧]广告提示时上滑',
+      /*
+       * 广告提示「上滑继续看短剧」是播放器自绘在视频画面上的, 不在无障碍节点树里,
+       * 因此 text= 选择器匹配不到 (已由快照 1797568601283 证实: 全部 326 节点无该文案)。
+       * 改用界面结构差异区分广告态/正常播放态 (对比快照 1797568601283 与 1797569178191):
+       *   广告态: 视频用全屏 TextureView(0,0 1080x2110) 且「选集」全部不可见
+       *   正常态: 视频用 SurfaceView, 且当前集的「选集」可见(ViewPager 预加载的下一集选集不可见,
+       *           这正是旧规则 [text="选集"][visibleToUser=false] 误伤正常剧集的原因)
+       * 用「全屏 TextureView 可见」+「选集不可见」双条件锁定广告态。
+       */
+      desc: '广告读秒结束后[上滑]切换下一集',
       fastQuery: true,
-      activityIds: [
+      activityIds:
         'com.dragon.read.component.shortvideo.impl.ShortSeriesActivity',
-        'com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity',
-        'com.dragon.read.pages.main.MainFragmentActivity',
-      ],
       rules: [
         {
           key: 1,
@@ -28,11 +32,11 @@ export default defineGkdApp({
             end: { x: 'screenWidth/2', y: 'screenHeight * 0.3' },
             duration: 200,
           },
-          // 同一读秒广告存在两种文案: 「上滑继续观看短剧」和「上滑继续看短剧」
-          matches:
-            '([text="上滑继续观看短剧"][visibleToUser=true]) || ([text="上滑继续看短剧"][visibleToUser=true])',
-          snapshotUrls: 'https://i.gkd.li/i/32430183',
-          excludeSnapshotUrls: 'https://i.gkd.li/i/32430193',
+          actionCd: 6000,
+          // 全屏视频用 TextureView 渲染(广告), 正常短剧用 SurfaceView;
+          // 再加「选集」不可见排除正常播放页, 避免误伤
+          matches: 'TextureView[visibleToUser=true][width>1000][height>1500]',
+          excludeMatches: '[text="选集"][visibleToUser=true]',
           exampleUrls: 'https://e.gkd.li/248c4c7b-469c-459b-a489-23c123f35766',
         },
       ],
